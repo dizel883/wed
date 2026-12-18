@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Яков Дергачев — Ведущий мероприятий | Иваново и вся Россия</title>
+    <meta name="description" content="Профессиональный ведущий мероприятий Яков Дергачев. Актер театра с 15-летним опытом, тренер по речи. Свадьбы, корпоративы, деловые форумы по всей России.">
+
+    <!-- Подключение Google Fonts: Cormorant Garamond (заголовки) и Manrope (основной текст) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Конфигурация кастомной палитры и шрифтов в Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0B0D',
+                        surface: '#131317',
+                        borderline: '#24242A',
+                        alabaster: '#F4F2ED',
+                        muted: '#9E9B95',
+                        champagne: '#C9A86A',
+                        champagneHover: '#D8BA82',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widestPlus: '0.2em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые настройки для темной темы и скролла */
+        body {
+            background-color: #0B0B0D;
+            color: #F4F2ED;
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Стилизация нативного календаря для темной темы */
+        input[type="date"] {
+            color-scheme: dark;
+        }
+
+        /* Плавное появление элементов при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Задержки для каскадного появления карточек */
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Тонкий скроллбар */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #24242A;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C9A86A;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-alabaster antialiased selection:bg-champagne/30 selection:text-alabaster">
+
+    <!-- ==================== ШАПКА (HEADER) ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Логотип -->
+            <a href="#hero" class="font-serif text-lg sm:text-xl tracking-widestPlus uppercase text-alabaster hover:text-champagne transition-colors">
+                Яков Дергачев
+            </a>
+
+            <!-- Десктопная навигация -->
+            <nav class="hidden md:flex items-center gap-8 text-sm text-muted">
+                <a href="#about" class="hover:text-alabaster transition-colors">О ведущем</a>
+                <a href="#formats" class="hover:text-alabaster transition-colors">Форматы</a>
+                <a href="#geography" class="hover:text-alabaster transition-colors">География</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-full border border-champagne/60 text-champagne hover:bg-champagne hover:text-obsidian transition-all duration-300 font-medium">
+                    Оставить заявку
+                </a>
+            </nav>
+
+            <!-- Кнопка мобильного меню -->
+            <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="md:hidden p-2.5 text-alabaster hover:text-champagne transition-colors rounded-lg">
+                <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-xl border-b border-borderline px-6 py-6">
+            <nav class="flex flex-col gap-4 text-base">
+                <a href="#about" class="mobile-link py-2 text-muted hover:text-alabaster transition-colors">О ведущем</a>
+                <a href="#formats" class="mobile-link py-2 text-muted hover:text-alabaster transition-colors">Форматы</a>
+                <a href="#geography" class="mobile-link py-2 text-muted hover:text-alabaster transition-colors">География</a>
+                <a href="#contact" class="mobile-link mt-2 text-center py-3 rounded-full bg-champagne text-obsidian font-medium">
+                    Оставить заявку
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== ПЕРВЫЙ ЭКРАН (HERO) ==================== -->
+        <section id="hero" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-44 lg:pb-32 overflow-hidden">
+            <!-- Деликатное фоновое свечение -->
+            <div class="pointer-events-none absolute top-0 right-1/4 w-96 h-96 bg-champagne/5 rounded-full blur-3xl"></div>
+
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    
+                    <!-- Левая колонка: Текст и CTA -->
+                    <div class="lg:col-span-7 reveal">
+                        <p class="text-xs sm:text-sm uppercase tracking-widestPlus text-champagne mb-5 font-medium">
+                            Ведущий мероприятий • Иваново и вся Россия
+                        </p>
+                        
+                        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.05] text-alabaster mb-6">
+                            Яков Дергачев
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl mb-10 font-light">
+                            Театральный бэкграунд, безупречная речь и живая импровизация. Создаю атмосферу, в которой гости чувствуют себя свободно и естественно.
+                        </p>
+
+                        <!-- Кнопки действий -->
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-champagne text-obsidian font-medium text-sm sm:text-base hover:bg-champagneHover transition-all duration-300 shadow-lg shadow-champagne/10">
+                                Проверить свободную дату
+                            </a>
+                            <a href="#formats" class="inline-flex items-center justify-center px-8 py-4 rounded-full border border-borderline text-alabaster font-normal text-sm sm:text-base hover:border-champagne/60 hover:text-champagne transition-all duration-300">
+                                Смотреть форматы
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Портретная рамка и факты -->
+                    <div class="lg:col-span-5 reveal reveal-delay-2">
+                        <div class="relative max-w-md mx-auto lg:ml-auto">
+                            <!-- Декоративная тонкая рамка -->
+                            <div class="relative rounded-2xl overflow-hidden bg-surface border border-borderline aspect-[4/5] flex flex-col items-center justify-end p-6 group">
+                                <!-- Градиентная подложка под фото -->
+                                <div class="absolute inset-0 bg-gradient-to-b from-[#1B1B22] via-[#131317] to-[#0B0B0D]"></div>
+                                
+                                <!-- Элегантный минималистичный силуэт (заглушка до загрузки реального фото) -->
+                                <svg class="absolute inset-0 w-full h-full text-alabaster/[0.06] pointer-events-none" viewBox="0 0 400 500" fill="currentColor" preserveAspectRatio="xMidYMax slice">
+                                    <circle cx="200" cy="175" r="68"/>
+                                    <path d="M80 460 C80 340, 130 280, 200 280 C270 280, 320 340, 320 460 L320 500 L80 500 Z"/>
+                                </svg>
+
+                                <!-- Тонкая внутренняя рамка -->
+                                <div class="absolute inset-4 rounded-xl border border-champagne/15 pointer-events-none"></div>
+
+                                <!-- Подпись-инструкция для замены фото -->
+                                <div class="relative z-10 text-center px-4 py-3 rounded-xl bg-obsidian/70 backdrop-blur-md border border-borderline/80 w-full">
+                                    <p class="text-xs text-muted leading-relaxed">
+                                        Здесь будет ваше фото — замените файл <span class="text-champagne font-mono">portrait.jpg</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Три лаконичных факта-цифры -->
+                            <div class="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-borderline/80 text-center">
+                                <div>
+                                    <div class="font-serif text-xl sm:text-2xl text-champagne">15+ лет</div>
+                                    <div class="text-xs text-muted mt-1">на сцене</div>
+                                </div>
+                                <div class="border-x border-borderline/60 px-1">
+                                    <div class="font-serif text-xl sm:text-2xl text-alabaster">Вся Россия</div>
+                                    <div class="text-xs text-muted mt-1">география</div>
+                                </div>
+                                <div>
+                                    <div class="font-serif text-xl sm:text-2xl text-champagne">0%</div>
+                                    <div class="text-xs text-muted mt-1">шаблонов</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК «ПОЧЕМУ ЯКОВ» (О ВЕДУЩЕМ) ==================== -->
+        <section id="about" class="py-20 sm:py-28 border-t border-borderline/60">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                
+                <div class="max-w-2xl mb-14 sm:mb-16 reveal">
+                    <p class="text-xs uppercase tracking-widestPlus text-champagne mb-3">Бэкграунд и подход</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-alabaster">
+                        Почему Яков
+                    </h2>
+                </div>
+
+                <!-- Сетка из 4 карточек -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Карточка 01 -->
+                    <article class="reveal reveal-delay-1 p-7 sm:p-9 rounded-2xl bg-surface border border-borderline hover:border-champagne/40 transition-colors duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-borderline/80">
+                                <span class="font-serif text-2xl text-champagne">01</span>
+                                <span class="text-xs uppercase tracking-widest text-muted">Сцена</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster mb-4">
+                                Профессиональный актер театра
+                            </h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed font-light">
+                                15 лет сценического опыта. Чувствую ритм зала, держу внимание любой аудитории и легко выхожу из любых форс-мажоров.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 02 -->
+                    <article class="reveal reveal-delay-2 p-7 sm:p-9 rounded-2xl bg-surface border border-borderline hover:border-champagne/40 transition-colors duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-borderline/80">
+                                <span class="font-serif text-2xl text-champagne">02</span>
+                                <span class="text-xs uppercase tracking-widest text-muted">Голос</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster mb-4">
+                                Тренер по речи и основатель resonance.lab
+                            </h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed font-light">
+                                Поставленный голос, чистая дикция и грамотная речь. Никакой «воды», крикливости и заученных фраз.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 03 -->
+                    <article class="reveal reveal-delay-3 p-7 sm:p-9 rounded-2xl bg-surface border border-borderline hover:border-champagne/40 transition-colors duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-borderline/80">
+                                <span class="font-serif text-2xl text-champagne">03</span>
+                                <span class="text-xs uppercase tracking-widest text-muted">Интеллект</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster mb-4">
+                                Основатель школы дебатов «Персона»
+                            </h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed font-light">
+                                Интеллигентный юмор, быстрая реакция и сильная модерация — идеально как для светского вечера, так и для делового форума.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Карточка 04 (с якорем для ссылки «География») -->
+                    <article id="geography" class="reveal reveal-delay-4 p-7 sm:p-9 rounded-2xl bg-surface border border-borderline hover:border-champagne/40 transition-colors duration-300 flex flex-col justify-between scroll-mt-28">
+                        <div>
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-borderline/80">
+                                <span class="font-serif text-2xl text-champagne">04</span>
+                                <span class="text-xs uppercase tracking-widest text-muted">География</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster mb-4">
+                                География без границ
+                            </h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed font-light">
+                                Базируюсь в Иваново и работаю по всей России: от камерных свадеб в Екатеринбурге до масштабных корпоративов в Якутске.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК «ФОРМАТЫ МЕРОПРИЯТИЙ» ==================== -->
+        <section id="formats" class="py-20 sm:py-28 border-t border-borderline/60">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-16 reveal">
+                    <div>
+                        <p class="text-xs uppercase tracking-widestPlus text-champagne mb-3">События</p>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-alabaster">
+                            Форматы мероприятий
+                        </h2>
+                    </div>
+                    <p class="text-sm text-muted max-w-sm">
+                        Нажмите на подходящий формат, чтобы сразу перейти к заявке с выбранным типом события.
+                    </p>
+                </div>
+
+                <!-- 4 интерактивные карточки форматов -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <!-- Свадьбы -->
+                    <button type="button" data-select-format="Свадьба" class="format-card reveal reveal-delay-1 text-left p-7 sm:p-9 rounded-2xl bg-surface border border-borderline hover:border-champagne transition-all duration-300 group focus:outline-none focus:ring-1 focus:ring-champagne">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster group-hover:text-champagne transition-colors">
+                                Свадьбы
+                            </h3>
+                            <span class="w-9 h-9 rounded-full border border-borderline flex items-center justify-center text-muted group-hover:border-champagne group-hover:text-champagne transition-all">
+                                <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14m-6-6l6 6-6 6"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed font-light">
+                            Камерные ужины и масштабные торжества без пошлых конкурсов. Легкость, искренние эмоции и тонкое чувство момента.
+                        </p>
+                    </button>
+
+                    <!-- Корпоративы -->
+                    <button type="button" data-select-format="Корпоратив" class="format-card reveal reveal-delay-2 text-left p-7 sm:p-9 rounded-2xl bg-surface border border-borderline hover:border-champagne transition-all duration-300 group focus:outline-none focus:ring-1 focus:ring-champagne">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster group-hover:text-champagne transition-colors">
+                                Корпоративы
+                            </h3>
+                            <span class="w-9 h-9 rounded-full border border-borderline flex items-center justify-center text-muted group-hover:border-champagne group-hover:text-champagne transition-all">
+                                <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14m-6-6l6 6-6 6"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed font-light">
+                            Юбилеи компаний, гала-ужины, тимбилдинги и презентации. Объединяю команду и держу высокий уровень статуса события.
+                        </p>
+                    </button>
+
+                    <!-- Деловые события -->
+                    <button type="button" data-select-format="Деловое событие" class="format-card reveal reveal-delay-3 text-left p-7 sm:p-9 rounded-2xl bg-surface border border-borderline hover:border-champagne transition-all duration-300 group focus:outline-none focus:ring-1 focus:ring-champagne">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster group-hover:text-champagne transition-colors">
+                                Деловые события
+                            </h3>
+                            <span class="w-9 h-9 rounded-full border border-borderline flex items-center justify-center text-muted group-hover:border-champagne group-hover:text-champagne transition-all">
+                                <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14m-6-6l6 6-6 6"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed font-light">
+                            Форумы, конференции, панельные дискуссии, модерация. Четкий тайминг, глубокое погружение в тему и уверенная работа со спикерами.
+                        </p>
+                    </button>
+
+                    <!-- Частные события -->
+                    <button type="button" data-select-format="Частный праздник" class="format-card reveal reveal-delay-4 text-left p-7 sm:p-9 rounded-2xl bg-surface border border-borderline hover:border-champagne transition-all duration-300 group focus:outline-none focus:ring-1 focus:ring-champagne">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster group-hover:text-champagne transition-colors">
+                                Частные события
+                            </h3>
+                            <span class="w-9 h-9 rounded-full border border-borderline flex items-center justify-center text-muted group-hover:border-champagne group-hover:text-champagne transition-all">
+                                <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14m-6-6l6 6-6 6"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed font-light">
+                            Юбилеи, закрытые приемы, авторские вечера. Индивидуальный сценарий, уважение к личному пространству и теплый юмор.
+                        </p>
+                    </button>
+
+                </div>
+
+                <!-- Уверенная сноска -->
+                <div class="mt-8 pt-6 border-t border-borderline/50 flex items-center gap-3 text-sm text-muted reveal">
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagne shrink-0"></span>
+                    <p>Специализируюсь на взрослой аудитории — детские праздники не провожу.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== БЛОК «ЗАЯВКА НА МЕРОПРИЯТИЕ» ==================== -->
+        <section id="contact" class="py-20 sm:py-28 border-t border-borderline/60 scroll-mt-16">
+            <div class="max-w-3xl mx-auto px-5 sm:px-8">
+                
+                <div class="text-center mb-12 reveal">
+                    <p class="text-xs uppercase tracking-widestPlus text-champagne mb-3">Бронирование</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-alabaster mb-4">
+                        Обсудить ваше событие
+                    </h2>
+                    <p class="text-sm sm:text-base text-muted max-w-xl mx-auto font-light">
+                        Оставьте заявку — я проверю свободную дату и свяжусь с вами в течение дня, чтобы обсудить детали.
+                    </p>
+                </div>
+
+                <!-- Контейнер формы -->
+                <div class="reveal rounded-2xl bg-surface border border-borderline p-6 sm:p-10 shadow-2xl shadow-black/40">
+                    
+                    <!-- Сама форма -->
+                    <form id="booking-form" novalidate class="space-y-7">
+                        
+                        <!-- 1. Формат мероприятия (пилюли) -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-muted mb-3">
+                                Формат мероприятия
+                            </label>
+                            <input type="hidden" name="format" id="format-input" value="Свадьба">
+                            <div class="flex flex-wrap gap-2.5" id="format-pills">
+                                <button type="button" data-value="Свадьба" class="pill-format px-4 py-2.5 rounded-full text-sm border transition-all duration-200 bg-champagne text-obsidian border-champagne font-medium">
+                                    Свадьба
+                                </button>
+                                <button type="button" data-value="Корпоратив" class="pill-format px-4 py-2.5 rounded-full text-sm border transition-all duration-200 bg-obsidian text-muted border-borderline hover:border-champagne/50 hover:text-alabaster">
+                                    Корпоратив
+                                </button>
+                                <button type="button" data-value="Деловое событие" class="pill-format px-4 py-2.5 rounded-full text-sm border transition-all duration-200 bg-obsidian text-muted border-borderline hover:border-champagne/50 hover:text-alabaster">
+                                    Деловое событие
+                                </button>
+                                <button type="button" data-value="Частный праздник" class="pill-format px-4 py-2.5 rounded-full text-sm border transition-all duration-200 bg-obsidian text-muted border-borderline hover:border-champagne/50 hover:text-alabaster">
+                                    Частный праздник
+                                </button>
+                                <button type="button" data-value="Другое" class="pill-format px-4 py-2.5 rounded-full text-sm border transition-all duration-200 bg-obsidian text-muted border-borderline hover:border-champagne/50 hover:text-alabaster">
+                                    Другое
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Дата и Город (в 2 колонки на десктопе) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Дата -->
+                            <div>
+                                <label for="event-date" class="block text-xs uppercase tracking-widest text-muted mb-2.5">
+                                    Дата мероприятия
+                                </label>
+                                <input type="date" id="event-date" name="date" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-borderline text-alabaster text-sm focus:outline-none focus:border-champagne transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                                
+                                <label class="inline-flex items-center gap-2.5 mt-3 cursor-pointer select-none group">
+                                    <input type="checkbox" id="date-tbd" class="w-4 h-4 rounded border-borderline bg-obsidian accent-champagne cursor-pointer">
+                                    <span class="text-xs text-muted group-hover:text-alabaster transition-colors">Дата пока не определена</span>
+                                </label>
+                            </div>
+
+                            <!-- Город -->
+                            <div>
+                                <label for="event-city" class="block text-xs uppercase tracking-widest text-muted mb-2.5">
+                                    Город проведения
+                                </label>
+                                <input type="text" id="event-city" name="city" placeholder="Например: Иваново, Москва, Екатеринбург" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-borderline text-alabaster placeholder:text-muted/50 text-sm focus:outline-none focus:border-champagne transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- 3. Количество гостей (пилюли) -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-muted mb-3">
+                                Примерное количество гостей
+                            </label>
+                            <input type="hidden" name="guests" id="guests-input" value="30–70">
+                            <div class="flex flex-wrap gap-2.5" id="guests-pills">
+                                <button type="button" data-value="До 30" class="pill-guests px-4 py-2.5 rounded-full text-sm border transition-all duration-200 bg-obsidian text-muted border-borderline hover:border-champagne/50 hover:text-alabaster">
+                                    До 30
+                                </button>
+                                <button type="button" data-value="30–70" class="pill-guests px-4 py-2.5 rounded-full text-sm border transition-all duration-200 bg-champagne text-obsidian border-champagne font-medium">
+                                    30–70
+                                </button>
+                                <button type="button" data-value="70–150" class="pill-guests px-4 py-2.5 rounded-full text-sm border transition-all duration-200 bg-obsidian text-muted border-borderline hover:border-champagne/50 hover:text-alabaster">
+                                    70–150
+                                </button>
+                                <button type="button" data-value="150+" class="pill-guests px-4 py-2.5 rounded-full text-sm border transition-all duration-200 bg-obsidian text-muted border-borderline hover:border-champagne/50 hover:text-alabaster">
+                                    150+
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 4. Контактные данные (Имя + Телефон/Telegram) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="client-name" class="block text-xs uppercase tracking-widest text-muted mb-2.5">
+                                    Ваше имя <span class="text-champagne">*</span>
+                                </label>
+                                <input type="text" id="client-name" name="name" required placeholder="Как к вам обращаться" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-borderline text-alabaster placeholder:text-muted/50 text-sm focus:outline-none focus:border-champagne transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="client-contact" class="block text-xs uppercase tracking-widest text-muted mb-2.5">
+                                    Телефон или Telegram <span class="text-champagne">*</span>
+                                </label>
+                                <input type="text" id="client-contact" name="contact" required placeholder="+7 (999) 000-00-00 или @username" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-borderline text-alabaster placeholder:text-muted/50 text-sm focus:outline-none focus:border-champagne transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- 5. Комментарий -->
+                        <div>
+                            <label for="client-comment" class="block text-xs uppercase tracking-widest text-muted mb-2.5">
+                                Комментарий или пожелания
+                            </label>
+                            <textarea id="client-comment" name="comment" rows="3" placeholder="Расскажите пару слов о площадке, концепции или задачах события (необязательно)" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-borderline text-alabaster placeholder:text-muted/50 text-sm focus:outline-none focus:border-champagne transition-colors resize-none"></textarea>
+                        </div>
+
+                        <!-- Блок вывода ошибок валидации / сети -->
+                        <div id="form-error" class="hidden p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm"></div>
+
+                        <!-- Кнопка отправки -->
+                        <div class="pt-2">
+                            <button type="submit" id="submit-btn" class="w-full py-4 px-8 rounded-full bg-champagne text-obsidian font-medium text-base hover:bg-champagneHover transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed">
+                                <span id="submit-text">Отправить заявку</span>
+                                <svg id="submit-spinner" class="hidden animate-spin w-5 h-5 text-obsidian" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Экран успешной отправки (скрыт по умолчанию) -->
+                    <div id="form-success" class="hidden text-center py-6 space-y-6">
+                        <div class="w-16 h-16 rounded-full bg-champagne/10 border border-champagne/40 flex items-center justify-center mx-auto text-champagne">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-serif text-3xl text-alabaster mb-2">Заявка отправлена!</h3>
+                            <p class="text-sm sm:text-base text-muted">
+                                Яков свяжется с вами в ближайшее время, чтобы обсудить детали мероприятия.
+                            </p>
+                        </div>
+
+                        <!-- Сводка введенных данных -->
+                        <div id="success-summary" class="text-left rounded-xl bg-obsidian border border-borderline p-5 text-sm space-y-2.5 max-w-md mx-auto">
+                            <!-- Заполняется через JS -->
+                        </div>
+
+                        <!-- Плашка демо-режима (показывается, только если не вставлен ключ Web3Forms) -->
+                        <div id="demo-badge" class="hidden inline-block px-4 py-2.5 rounded-xl bg-champagne/10 border border-champagne/30 text-xs text-champagne max-w-md">
+                            Демо-режим: вставьте бесплатный ключ Web3Forms в код, чтобы заявки приходили на вашу почту
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="button" id="reset-form-btn" class="text-sm text-muted hover:text-champagne underline underline-offset-4 transition-colors">
+                                Отправить еще одну заявку
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== ПОДВАЛ (FOOTER) ==================== -->
+    <footer class="border-t border-borderline/60 py-10 sm:py-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-muted">
+            <div class="font-serif text-base text-alabaster tracking-wider">
+                © 2026 Яков Дергачев
+            </div>
+            
+            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+                <a href="#contact" class="hover:text-champagne transition-colors">Telegram</a>
+                <a href="#contact" class="hover:text-champagne transition-colors">VK</a>
+                <a href="#about" class="hover:text-champagne transition-colors">resonance.lab</a>
+                <a href="#about" class="hover:text-champagne transition-colors">Школа дебатов «Персона»</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== СКРИПТЫ ==================== -->
+    <script>
+        // =========================================================================
+        // НАСТРОЙКА ПРИЕМА ЗАЯВОК (БЕСПЛАТНЫЙ СЕРВИС WEB3FORMS)
+        // =========================================================================
+        // 1. Перейдите на https://web3forms.com/
+        // 2. Введите свою почту и нажмите "Create your Access Key" (бесплатно)
+        // 3. Скопируйте полученный ключ из письма и вставьте вместо YOUR_ACCESS_KEY_HERE
+        const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
+        // =========================================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Эффект размытия шапки при скролле ---
+            const navbar = document.getElementById('navbar');
+            const handleScroll = () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('bg-obsidian/85', 'backdrop-blur-md', 'border-borderline/70');
+                    navbar.classList.remove('border-transparent');
+                } else {
+                    navbar.classList.remove('bg-obsidian/85', 'backdrop-blur-md', 'border-borderline/70');
+                    navbar.classList.add('border-transparent');
+                }
+            };
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            handleScroll();
+
+            // --- 2. Мобильное меню ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            const toggleMenu = () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden', !isHidden);
+                iconClose.classList.toggle('hidden', isHidden);
+            };
+
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+            }));
+
+            // --- 3. Плавное появление блоков при скролле (IntersectionObserver) ---
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // --- 4. Логика выбора пилюль (Формат и Количество гостей) ---
+            const setupPills = (selector, hiddenInputId) => {
+                const buttons = document.querySelectorAll(selector);
+                const hiddenInput = document.getElementById(hiddenInputId);
+
+                const selectValue = (value) => {
+                    hiddenInput.value = value;
+                    buttons.forEach(btn => {
+                        if (btn.dataset.value === value) {
+                            btn.classList.remove('bg-obsidian', 'text-muted', 'border-borderline');
+                            btn.classList.add('bg-champagne', 'text-obsidian', 'border-champagne', 'font-medium');
+                        } else {
+                            btn.classList.add('bg-obsidian', 'text-muted', 'border-borderline');
+                            btn.classList.remove('bg-champagne', 'text-obsidian', 'border-champagne', 'font-medium');
+                        }
+                    });
+                };
+
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', () => selectValue(btn.dataset.value));
+                });
+
+                return selectValue;
+            };
+
+            const selectFormat = setupPills('.pill-format', 'format-input');
+            setupPills('.pill-guests', 'guests-input');
+
+            // Клик по карточке в блоке «Форматы» -> выбирает формат и скроллит к форме
+            document.querySelectorAll('.format-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const formatName = card.dataset.selectFormat;
+                    if (formatName) selectFormat(formatName);
+                    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // --- 5. Чекбокс «Дата пока не определена» ---
+            const dateInput = document.getElementById('event-date');
+            const dateTbdCheckbox = document.getElementById('date-tbd');
+
+            dateTbdCheckbox.addEventListener('change', () => {
+                if (dateTbdCheckbox.checked) {
+                    dateInput.value = '';
+                    dateInput.disabled = true;
+                } else {
+                    dateInput.disabled = false;
+                }
+            });
+
+            // --- 6. Отправка формы (Web3Forms + Демо-режим) ---
+            const form = document.getElementById('booking-form');
+            const formError = document.getElementById('form-error');
+            const formSuccess = document.getElementById('form-success');
+            const successSummary = document.getElementById('success-summary');
+            const demoBadge = document.getElementById('demo-badge');
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-text');
+            const submitSpinner = document.getElementById('submit-spinner');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+
+            const showError = (msg) => {
+                formError.textContent = msg;
+                formError.classList.remove('hidden');
+            };
+
+            const hideError = () => {
+                formError.classList.add('hidden');
+                formError.textContent = '';
+            };
+
+            const setLoading = (isLoading) => {
+                submitBtn.disabled = isLoading;
+                submitText.textContent = isLoading ? 'Отправляем...' : 'Отправить заявку';
+                submitSpinner.classList.toggle('hidden', !isLoading);
+            };
+
+            const renderSuccessSummary = (data) => {
+                const rows = [
+                    { label: 'Формат', value: data.format },
+                    { label: 'Дата', value: data.date },
+                    { label: 'Город', value: data.city || 'Не указан' },
+                    { label: 'Гости', value: data.guests },
+                    { label: 'Имя', value: data.name },
+                    { label: 'Контакт', value: data.contact }
+                ];
+                if (data.comment) {
+                    rows.push({ label: 'Комментарий', value: data.comment });
+                }
+
+                successSummary.innerHTML = rows.map(row => `
+                    <div class="flex justify-between gap-4 border-b border-borderline/50 pb-2 last:border-0 last:pb-0">
+                        <span class="text-muted shrink-0">${row.label}:</span>
+                        <span class="text-alabaster text-right break-words">${escapeHtml(row.value)}</span>
+                    </div>
+                `).join('');
+            };
+
+            // Защита от XSS при выводе сводки
+            const escapeHtml = (str) => {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            };
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                hideError();
+
+                const name = document.getElementById('client-name').value.trim();
+                const contact = document.getElementById('client-contact').value.trim();
+                const format = document.getElementById('format-input').value;
+                const guests = document.getElementById('guests-input').value;
+                const city = document.getElementById('event-city').value.trim();
+                const comment = document.getElementById('client-comment').value.trim();
+                const dateVal = dateTbdCheckbox.checked
+                    ? 'Пока не определена'
+                    : (dateInput.value || 'Не указана');
+
+                // Валидация обязательных полей
+                if (!name) {
+                    showError('Пожалуйста, укажите ваше имя.');
+                    document.getElementById('client-name').focus();
+                    return;
+                }
+                if (!contact) {
+                    showError('Пожалуйста, оставьте телефон или ник в Telegram для связи.');
+                    document.getElementById('client-contact').focus();
+                    return;
+                }
+
+                const payload = {
+                    access_key: WEB3FORMS_ACCESS_KEY,
+                    subject: `Новая заявка на мероприятие: ${format} (${name})`,
+                    from_name: 'Сайт Якова Дергачева',
+                    format,
+                    date: dateVal,
+                    city: city || 'Не указан',
+                    guests,
+                    name,
+                    contact,
+                    comment
+                };
+
+                setLoading(true);
+
+                // Если ключ не заменен — запускаем красивый демо-режим
+                if (WEB3FORMS_ACCESS_KEY === 'YOUR_ACCESS_KEY_HERE') {
+                    setTimeout(() => {
+                        setLoading(false);
+                        renderSuccessSummary(payload);
+                        form.classList.add('hidden');
+                        formSuccess.classList.remove('hidden');
+                        demoBadge.classList.remove('hidden');
+                    }, 800);
+                    return;
+                }
+
+                // Реальная отправка через Web3Forms API
+                try {
+                    const response = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+                        renderSuccessSummary(payload);
+                        form.classList.add('hidden');
+                        formSuccess.classList.remove('hidden');
+                        demoBadge.classList.add('hidden');
+                    } else {
+                        showError(result.message || 'Не удалось отправить заявку. Попробуйте еще раз чуть позже.');
+                    }
+                } catch (err) {
+                    showError('Ошибка соединения. Проверьте интернет и попробуйте снова.');
+                } finally {
+                    setLoading(false);
+                }
+            });
+
+            // Кнопка «Отправить еще одну заявку»
+            resetFormBtn.addEventListener('click', () => {
+                form.reset();
+                dateInput.disabled = false;
+                selectFormat('Свадьба');
+                formSuccess.classList.add('hidden');
+                form.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
